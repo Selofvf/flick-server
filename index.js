@@ -1,9 +1,11 @@
 const express  = require('express');
 const admin    = require('firebase-admin');
-const serviceAccount = require('./serviceAccount.json');
+const serviceAccount = process.env.SERVICE_ACCOUNT_JSON
+  ? JSON.parse(process.env.SERVICE_ACCOUNT_JSON)
+  : require('./serviceAccount.json');
 
 admin.initializeApp({
-  credential:   admin.credential.cert(serviceAccount),
+  credential: admin.credential.cert(serviceAccount),
   databaseURL: 'https://flick-messenger-d6494-default-rtdb.europe-west1.firebasedatabase.app',
 });
 
